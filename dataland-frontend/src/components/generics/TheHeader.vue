@@ -27,11 +27,13 @@ import UserProfileDropDown from '@/components/general/UserProfileDropDown.vue';
 import AuthSection from '@/components/resources/landingPage/AuthSection.vue';
 import DatasetsTabMenu from '@/components/general/DatasetsTabMenu.vue';
 import { defineComponent, inject } from 'vue';
+import { useSpecificationsPrefetch } from '@/composables/specifications/useSpecificationsPrefetch';
 
 export default defineComponent({
   name: 'TheHeader',
   components: { AuthSection, UserProfileDropDown, DatasetsTabMenu },
   setup() {
+    useSpecificationsPrefetch();
     return {
       authenticated: inject<boolean>('authenticated'),
     };

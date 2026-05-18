@@ -47,3 +47,8 @@ tls.crt
 
 # local logging data
 /dataland-loki/data
+
+# OpenCode personal config
+/opencode.json
+/docs/codebase/
+/.opencode/skills/

@@ -1,5 +1,6 @@
 import { DatalandPreset } from '@/assets/theme/dataland-theme.ts';
 import { defaultConfig, plugin } from '@formkit/vue';
+import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createPinia, type PiniaPlugin } from 'pinia';
 import { PiniaSharedState } from 'pinia-shared-state';
 import PrimeVue from 'primevue/config';
@@ -39,6 +40,7 @@ function instantiateVueApp(): void {
     },
   });
   app.use(pinia);
+  app.use(VueQueryPlugin);
 
   app.mount('#app');
 }

@@ -40,6 +40,7 @@ const AdminRequestsOverviewLegacy = (): Promise<RouteComponent> =>
 const ViewTeaserCompanyData = (): Promise<RouteComponent> => import('@/components/pages/ViewTeaserCompanyData.vue');
 const ChooseFrameworkForDataUpload = (): Promise<RouteComponent> =>
   import('@/components/pages/ChooseFrameworkForDataUpload.vue');
+const FrameworksPage = (): Promise<RouteComponent> => import('@/components/pages/FrameworksPage.vue');
 import PlatformRedirect from '@/components/resources/landingPage/PlatformRedirect.vue';
 
 const routes = [
@@ -90,6 +91,35 @@ const routes = [
     name: `Upload framework data`,
     component: UploadFormWrapper,
     meta: {
+      requiresAuthentication: true,
+    },
+  },
+  {
+    path: '/frameworks',
+    name: 'Frameworks Overview',
+    component: FrameworksPage,
+    meta: {
+      initialTabId: 'frameworks',
+      requiresAuthentication: true,
+    },
+  },
+  {
+    path: '/frameworks/:frameworkId',
+    name: 'Framework Detail',
+    component: FrameworksPage,
+    props: true,
+    meta: {
+      initialTabId: 'frameworks',
+      requiresAuthentication: true,
+    },
+  },
+  {
+    path: '/frameworks/:frameworkId/:dataPointTypeId',
+    name: 'Data Point Detail',
+    component: FrameworksPage,
+    props: true,
+    meta: {
+      initialTabId: 'frameworks',
       requiresAuthentication: true,
     },
   },
