@@ -6,11 +6,14 @@ import { createAuthenticatedAxios, useKeycloakPromise } from './apiUtils';
  * into the TanStack Query cache so the FRAMEWORKS tab loads instantly.
  * Call once in a component that mounts for authenticated users.
  */
-export function useSpecificationsPrefetch() {
+export function useSpecificationsPrefetch(): void {
   const getKeycloakPromise = useKeycloakPromise();
   const queryClient = useQueryClient();
 
-  async function prefetch() {
+  /**
+   * Prefetches all frameworks, details, and data point types.
+   */
+  async function prefetch(): Promise<void> {
     try {
       const http = await createAuthenticatedAxios(getKeycloakPromise());
 
@@ -49,9 +52,12 @@ export function useSpecificationsPrefetch() {
     }
   }
 
-  prefetch();
+  void prefetch();
 }
 
+/**
+ * Extracts all data point type IDs from a framework schema.
+ */
 function extractIds(schema: Record<string, unknown>): string[] {
   const ids: string[] = [];
   for (const value of Object.values(schema)) {

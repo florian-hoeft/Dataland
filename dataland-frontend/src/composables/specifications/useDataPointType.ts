@@ -11,7 +11,10 @@ export interface DataPointTypeSpecification {
   constraints: string[] | null;
 }
 
-export function useDataPointType(dataPointTypeId: Ref<string | undefined>) {
+/**
+ * Fetches a data point type specification by ID.
+ */
+export function useDataPointType(dataPointTypeId: Ref<string | undefined>): ReturnType<typeof useQuery<DataPointTypeSpecification>> {
   const getKeycloakPromise = useKeycloakPromise();
 
   return useQuery<DataPointTypeSpecification>({

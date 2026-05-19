@@ -59,7 +59,10 @@ defineEmits<{
   'toggle-collapse': [];
 }>();
 
-function getTooltip(fw: SimpleFrameworkSpecification) {
+/**
+ * Returns the tooltip text for a framework item.
+ */
+function getTooltip(fw: SimpleFrameworkSpecification): string {
   return fw.name;
 }
 </script>

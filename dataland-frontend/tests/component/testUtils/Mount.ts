@@ -5,6 +5,7 @@ import { mount } from 'cypress/vue';
 import { createPinia } from 'pinia';
 import PrimeVue from 'primevue/config';
 import DialogService from 'primevue/dialogservice';
+import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createMemoryHistory, createRouter } from 'vue-router';
 import { routes } from '@/router';
 import { ApiClientProvider } from '@/services/ApiClients';
@@ -62,7 +63,8 @@ export function getMountingFunction(additionalOptions: DatalandMountOptions = {}
           },
         },
       ],
-      DialogService
+      DialogService,
+      VueQueryPlugin
     );
     options.global.provide = options.global.provide ?? {};
 

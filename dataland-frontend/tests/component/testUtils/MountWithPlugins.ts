@@ -4,6 +4,7 @@ import { createPinia } from 'pinia';
 import PrimeVue from 'primevue/config';
 import DialogService from 'primevue/dialogservice';
 import { plugin, defaultConfig } from '@formkit/vue';
+import { VueQueryPlugin } from '@tanstack/vue-query';
 import { createMemoryHistory, createRouter, type Router } from 'vue-router';
 import { mount } from 'cypress/vue';
 import { type VueWrapper } from '@vue/test-utils';
@@ -92,7 +93,8 @@ function mountWithPlugins<T extends DefineComponent<any, any, any, any, any>>(
         },
       },
     ],
-    DialogService
+    DialogService,
+    VueQueryPlugin
   );
   options.global.provide = options.global.provide ?? {};
 

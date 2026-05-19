@@ -6,7 +6,10 @@ export interface SimpleFrameworkSpecification {
   name: string;
 }
 
-export function useFrameworkList() {
+/**
+ * Fetches the list of available framework specifications.
+ */
+export function useFrameworkList(): ReturnType<typeof useQuery<SimpleFrameworkSpecification[]>> {
   const getKeycloakPromise = useKeycloakPromise();
 
   return useQuery<SimpleFrameworkSpecification[]>({

@@ -84,25 +84,37 @@ const selectionKeys = computed(() => {
   return { [props.selectedDataPointId]: true };
 });
 
-function onNodeSelect(node: TreeNode) {
+/**
+ * Handles tree node selection.
+ */
+function onNodeSelect(node: TreeNode): void {
   if (node.leaf && node.data?.dataPointTypeId) {
     emit('select-data-point', node.data.dataPointTypeId);
   }
 }
 
-function expandAll() {
+/**
+ * Expands all category nodes in the tree.
+ */
+function expandAll(): void {
   const keys: Record<string, boolean> = {};
   collectCategoryKeys(treeNodes.value, keys);
   expandedKeys.value = keys;
 }
 
-function collapseAll() {
+/**
+ * Collapses all nodes in the tree.
+ */
+function collapseAll(): void {
   expandedKeys.value = {};
 }
 
-function collectCategoryKeys(nodes: TreeNode[], keys: Record<string, boolean>) {
+/**
+ * Recursively collects keys of category nodes for expansion.
+ */
+function collectCategoryKeys(nodes: TreeNode[], keys: Record<string, boolean>): void {
   for (const node of nodes) {
-    if (!node.leaf && node.key) {
+    if (!node.leaf && node.key !== undefined) {
       keys[node.key] = true;
       if (node.children) {
         collectCategoryKeys(node.children, keys);
@@ -111,6 +123,9 @@ function collectCategoryKeys(nodes: TreeNode[], keys: Record<string, boolean>) {
   }
 }
 
+/**
+ * Returns a varying skeleton width for loading state.
+ */
 function getSkeletonWidth(index: number): string {
   const widths = ['60%', '45%', '70%', '50%', '65%', '40%', '55%', '75%'];
   return widths[(index - 1) % widths.length];

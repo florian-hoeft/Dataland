@@ -32,7 +32,10 @@ const emit = defineEmits<{
 
 let debounceTimer: ReturnType<typeof setTimeout> | undefined;
 
-function onInput(value: string | undefined) {
+/**
+ * Handles debounced input for the search field.
+ */
+function onInput(value: string | undefined): void {
   clearTimeout(debounceTimer);
   debounceTimer = setTimeout(() => {
     emit('update:modelValue', value ?? '');

@@ -11,7 +11,10 @@ export interface DataPointBaseTypeSpecification {
   usedBy: Array<{ id: string; ref: string }>;
 }
 
-export function useDataPointBaseType(baseTypeId: Ref<string | undefined>) {
+/**
+ * Fetches a data point base type specification by ID.
+ */
+export function useDataPointBaseType(baseTypeId: Ref<string | undefined>): ReturnType<typeof useQuery<DataPointBaseTypeSpecification>> {
   const getKeycloakPromise = useKeycloakPromise();
 
   return useQuery<DataPointBaseTypeSpecification>({

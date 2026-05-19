@@ -10,7 +10,10 @@ export interface FrameworkSpecification {
   referencedReportJsonPath: string | null;
 }
 
-export function useFrameworkDetail(frameworkId: Ref<string | undefined>) {
+/**
+ * Fetches a framework specification by ID.
+ */
+export function useFrameworkDetail(frameworkId: Ref<string | undefined>): ReturnType<typeof useQuery<FrameworkSpecification>> {
   const getKeycloakPromise = useKeycloakPromise();
 
   return useQuery<FrameworkSpecification>({

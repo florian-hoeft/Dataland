@@ -7,6 +7,9 @@ interface SchemaLeaf {
   aliasExport?: string | null;
 }
 
+/**
+ * Checks whether a value is a schema leaf node with id and ref properties.
+ */
 function isSchemaLeaf(value: unknown): value is SchemaLeaf {
   return typeof value === 'object' && value !== null && 'id' in value && 'ref' in value;
 }

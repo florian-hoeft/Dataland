@@ -81,6 +81,7 @@ import type { DataPointTypeSpecification } from '@/composables/specifications/us
 interface Props {
   dataPointTypeId?: string;
   dataPointTypesMap: Map<string, DataPointTypeSpecification>;
+  // eslint-disable-next-line vue/no-unused-properties
   frameworkId?: string;
 }
 
@@ -106,16 +107,22 @@ const { data: baseType, isLoading: isBaseTypeLoading } = useDataPointBaseType(ba
 
 const isLoading = computed(() => !dataPointType.value || isBaseTypeLoading.value);
 
+/**
+ * Formats an example value for display.
+ */
 function formatExample(example: unknown): string {
   if (typeof example === 'string') return example;
   return JSON.stringify(example, null, 2);
 }
 
-function navigateToFramework(frameworkId: string) {
+/**
+ * Navigates to a framework detail page.
+ */
+function navigateToFramework(frameworkId: string): void {
   if (props.dataPointTypeId) {
-    router.push(`/frameworks/${frameworkId}/${props.dataPointTypeId}`);
+    void router.push(`/frameworks/${frameworkId}/${props.dataPointTypeId}`);
   } else {
-    router.push(`/frameworks/${frameworkId}`);
+    void router.push(`/frameworks/${frameworkId}`);
   }
 }
 </script>

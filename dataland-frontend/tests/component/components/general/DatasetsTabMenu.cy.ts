@@ -19,6 +19,7 @@ function isTabVisible(textInTab: string, isTabExpectedToBeVisible: boolean): voi
 describe('Component tests for the tab used by logged-in users to switch pages', () => {
   enum AlwaysVisibleTabs {
     Companies = 'COMPANIES',
+    Frameworks = 'FRAMEWORKS',
     MyDatasets = 'MY DATASETS',
     MyPortfolios = 'MY PORTFOLIOS',
     MyDataRequests = 'MY DATA REQUESTS',
@@ -181,6 +182,12 @@ describe('Component tests for the tab used by logged-in users to switch pages', 
     mountDatasetsTabMenuWithAuthentication([KEYCLOAK_ROLE_USER], []);
     cy.get('[data-pc-name="tablist"]').contains('MY DATASETS').click();
     cy.get(`[data-pc-name="tab"][data-p-active="true"]`).contains(AlwaysVisibleTabs.MyDatasets).should('exist');
+  });
+
+  it('Validate that clicking FRAMEWORKS tab navigates to /frameworks', () => {
+    mountDatasetsTabMenuWithAuthentication([KEYCLOAK_ROLE_USER], []);
+    cy.get('[data-pc-name="tablist"]').contains('FRAMEWORKS').click();
+    cy.url().should('include', '/frameworks');
   });
 
   it('Validate route navigation for MY COMPANY tab', () => {

@@ -52,7 +52,7 @@ watch(
   [frameworkList, frameworkId],
   ([list, currentId]) => {
     if (list && list.length > 0 && !currentId) {
-      router.replace(`/frameworks/${list[0].framework.id}`);
+      void router.replace(`/frameworks/${list[0]!.framework.id}`);
     }
   },
   { immediate: true }
@@ -75,16 +75,25 @@ const { dataPointTypesMap, isLoading: isDataPointsLoading } = useFrameworkDataPo
 
 const isTreeLoading = computed(() => isFrameworkDetailLoading.value || isDataPointsLoading.value);
 
-function onFrameworkSelect(id: string) {
-  router.push(`/frameworks/${id}`);
+/**
+ * Handles framework selection from the sidebar.
+ */
+function onFrameworkSelect(id: string): void {
+  void router.push(`/frameworks/${id}`);
 }
 
-function onDataPointSelect(dpId: string) {
-  router.push(`/frameworks/${frameworkId.value}/${dpId}`);
+/**
+ * Handles data point selection from the tree view.
+ */
+function onDataPointSelect(dpId: string): void {
+  void router.push(`/frameworks/${frameworkId.value}/${dpId}`);
 }
 
-function onDetailClose() {
-  router.push(`/frameworks/${frameworkId.value}`);
+/**
+ * Handles closing the detail panel.
+ */
+function onDetailClose(): void {
+  void router.push(`/frameworks/${frameworkId.value}`);
 }
 </script>
 
