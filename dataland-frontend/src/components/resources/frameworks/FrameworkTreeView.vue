@@ -43,7 +43,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, watch } from 'vue';
 import Tree from 'primevue/tree';
 import type { TreeNode } from 'primevue/treenode';
 import Skeleton from 'primevue/skeleton';
@@ -78,6 +78,15 @@ const treeNodes = computed<TreeNode[]>(() => {
 });
 
 const filteredNodes = computed(() => filterTreeNodes(treeNodes.value, searchQuery.value));
+
+// Auto-expand all category nodes whenever a framework finishes loading (FR-005, FR-006).
+// { immediate: true } handles the case where cached data is already available on mount,
+// meaning treeNodes is non-empty from the first render and no "change" would otherwise fire.
+watch(treeNodes, (nodes) => {
+  if (nodes.length > 0) {
+    expandAll();
+  }
+}, { immediate: true });
 
 const selectionKeys = computed(() => {
   if (!props.selectedDataPointId) return {};

@@ -18,7 +18,9 @@
       <Column field="companyName" header="COMPANY" :sortable="true" class="w-3 data-test-company-name"></Column>
       <Column field="dataType" header="DATA FRAMEWORK" :sortable="true" sortField="dataType" class="w-3">
         <template #body="{ data }">
-          {{ humanizeString(data.dataType) }}
+          <a class="framework-link" data-test="framework-link" @click.stop="goToFramework(data.dataType)">
+            {{ humanizeString(data.dataType) }}
+          </a>
         </template>
       </Column>
       <Column field="dataReportingPeriod" header="REPORTING PERIOD" :sortable="true"></Column>
@@ -140,6 +142,14 @@ export default defineComponent({
     },
 
     /**
+     * Navigates to the Frameworks tab for the given framework data type.
+     * @param dataType the framework identifier (matches the route param used by /frameworks/:frameworkId)
+     */
+    goToFramework(dataType: string) {
+      void router.push(`/frameworks/${dataType}`);
+    },
+
+    /**
      * Filter the given datasets for the search string in the company name
      * @param searchString The search string to look for in the company names
      */
@@ -173,5 +183,15 @@ export default defineComponent({
 <style scoped>
 .text-primary {
   color: var(--main-color);
+}
+
+.framework-link {
+  color: var(--p-primary-color);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.framework-link:hover {
+  opacity: 0.8;
 }
 </style>
